@@ -36,7 +36,7 @@ const Header = () => {
             <div className={`container ${styles.headerContainer}`}>
                 <Link href="/" className={styles.logo}>
                     <Image
-                        src="/bharosa-logo-new.png"
+                        src="/bharosa-logo.png"
                         alt="Bharosa Network"
                         width={60}
                         height={60}
