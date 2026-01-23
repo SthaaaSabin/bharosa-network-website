@@ -7,6 +7,7 @@ interface ExpertiseItem {
     title: string;
     description: string;
     color: string;
+    image?: string;
 }
 
 const expertiseData: ExpertiseItem[] = [
@@ -14,37 +15,43 @@ const expertiseData: ExpertiseItem[] = [
         id: 1,
         title: "Mobility Infrastructure",
         description: "Enterprise-grade platforms for ride-hailing, fleet management, and logistics optimization.",
-        color: "#FF6B6B"
+        color: "#FF6B6B",
+        image: "/mobility-infrastructure.png"
     },
     {
         id: 2,
         title: "Enterprise ERP",
         description: "Cloud-native resource planning architectures for complex multi-national operations.",
-        color: "#4ECDC4"
+        color: "#4ECDC4",
+        image: "/enterprise-erp.png"
     },
     {
         id: 3,
         title: "Digital Commerce",
         description: "High-concurrency marketplace engines supporting millions of daily transactions.",
-        color: "#45B7D1"
+        color: "#45B7D1",
+        image: "/digital-commerce-new.png"
     },
     {
         id: 4,
         title: "Hospitality Ops",
         description: "Integrated POS and kitchen management systems for chain restaurant operations.",
-        color: "#FFA07A"
+        color: "#FFA07A",
+        image: "/hospitality-ops.png"
     },
     {
         id: 5,
         title: "PropTech",
         description: "IoT-enabled facility management and automated tenant experience platforms.",
-        color: "#98FB98"
+        color: "#98FB98",
+        image: "/proptech.png"
     },
     {
         id: 6,
         title: "Direct to Consumer",
         description: "Headless commerce solutions enabling rapid brand scalability and identity.",
-        color: "#DDA0DD"
+        color: "#DDA0DD",
+        image: "/direct-to-consumer.png"
     }
 ];
 
@@ -98,10 +105,21 @@ const Capability = () => {
                             className={getCardStyle(index)}
                             onClick={() => setActiveIndex(index)}
                         >
-                            <div
-                                className={styles.cardImage}
-                                style={{ backgroundColor: item.color }}
-                            />
+                            {item.image ? (
+                                <div
+                                    className={styles.cardImage}
+                                    style={{
+                                        backgroundImage: `url(${item.image})`,
+                                        backgroundSize: 'cover',
+                                        backgroundPosition: 'center'
+                                    }}
+                                />
+                            ) : (
+                                <div
+                                    className={styles.cardImage}
+                                    style={{ backgroundColor: item.color }}
+                                />
+                            )}
                             <div className={styles.cardOverlay} />
 
                             <div className={styles.cardContent}>

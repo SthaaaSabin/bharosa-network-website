@@ -1,7 +1,17 @@
+'use client';
+
+import Link from 'next/link';
+import { usePathname } from 'next/navigation';
 import styles from './Footer.module.css';
 import SplashCursor from './SplashCursor';
 
 const Footer = () => {
+    const pathname = usePathname();
+    const isHome = pathname === '/';
+
+    // Helper to generate correct hash links
+    const getLink = (hash: string) => isHome ? hash : `/${hash}`;
+
     return (
         <footer id="footer" className={styles.footer} style={{ position: 'relative', overflow: 'hidden' }}>
             <div style={{ position: 'absolute', top: 0, left: 0, width: '100%', height: '100%', zIndex: 0 }}>
@@ -33,10 +43,13 @@ const Footer = () => {
                         <div className={styles.column}>
                             <h4 className={styles.columnTitle}>Platforms</h4>
                             <ul className={styles.linkList}>
-                                <li><a href="#">Bharosa Pay</a></li>
-                                <li><a href="#">FleetOS</a></li>
-                                <li><a href="#">TrustID</a></li>
-                                <li><a href="#">CommerceConnect</a></li>
+                                <li><Link href="/products/1">E-sawari</Link></li>
+                                <li><Link href="/products/2">Utpadak</Link></li>
+                                <li><Link href="/products/3">Gharsacho</Link></li>
+
+                                <li><Link href="/products/5">Reban Nepal</Link></li>
+                                <li><Link href="/products/6">Moletole</Link></li>
+                                <li><Link href="/products/7">Hamro Food</Link></li>
                             </ul>
                         </div>
 
@@ -44,10 +57,10 @@ const Footer = () => {
                         <div className={styles.column}>
                             <h4 className={styles.columnTitle}>Company</h4>
                             <ul className={styles.linkList}>
-                                <li><a href="#trust">About</a></li>
-                                <li><a href="#expertise">Expertise</a></li>
-                                <li><a href="#team">Team</a></li>
-                                <li><a href="#footer">Contact</a></li>
+                                <li><Link href={getLink('#trust')}>About</Link></li>
+                                <li><Link href={getLink('#expertise')}>Expertise</Link></li>
+                                <li><Link href={getLink('#team')}>Team</Link></li>
+                                <li><Link href={getLink('#footer')}>Contact</Link></li>
                             </ul>
                         </div>
 
@@ -65,9 +78,9 @@ const Footer = () => {
                             &copy; {new Date().getFullYear()} Bharosa Network Pvt Ltd. All rights reserved.
                         </div>
                         <div className={styles.legal}>
-                            <a href="#footer">Privacy Policy</a>
+                            <a href="#">Privacy Policy</a>
                             <span className={styles.separator}>•</span>
-                            <a href="#footer">Terms of Service</a>
+                            <a href="#">Terms of Service</a>
                         </div>
                     </div>
                 </div>

@@ -46,9 +46,9 @@ const Header = () => {
                 </Link>
 
                 <nav className={styles.nav}>
-                    <Link href="#expertise" className={styles.navLink}>Services</Link>
-                    <Link href="#work" className={styles.navLink}>Our Work</Link>
-                    <Link href="#team" className={styles.navLink}>Team</Link>
+                    <Link href={pathname === '/' ? '#expertise' : '/#expertise'} className={styles.navLink}>Services</Link>
+                    <Link href={pathname === '/' ? '#work' : '/#work'} className={styles.navLink}>Our Work</Link>
+                    <Link href={pathname === '/' ? '#team' : '/#team'} className={styles.navLink}>Team</Link>
                 </nav>
 
                 <Link href="#footer" className="btn btn-primary">
