@@ -146,12 +146,38 @@
 
 @media (max-width: 768px) {
     .mainTitle {
-        font-size: 3rem;
+        font-size: 2.75rem;
     }
 
     .hero {
-        padding: 6rem 1rem 4rem;
-        /* More top padding for mobile nav */
+        padding: 5rem 1rem 3rem;
         min-height: auto;
+    }
+
+    .subtext {
+        font-size: 1.1rem;
+        margin-bottom: 2rem;
+    }
+
+    .actions {
+        flex-direction: column;
+        width: 100%;
+        gap: 1rem;
+    }
+
+    .primaryBtn {
+        width: 100%;
+        justify-content: center;
+    }
+}
+
+@media (max-width: 480px) {
+    .mainTitle {
+        font-size: 2.25rem;
+    }
+
+    .badge {
+        font-size: 0.7rem;
+        margin-bottom: 1.5rem;
     }
 }

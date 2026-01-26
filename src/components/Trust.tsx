@@ -59,7 +59,7 @@ const planets = [
 
 const SolarSystemAnimation = () => {
     return (
-        <div style={{ position: 'relative', width: '600px', height: '600px', display: 'flex', justifyContent: 'center', alignItems: 'center', transform: 'scale(1.2)' }}>
+        <div className={styles.solarContainer}>
 
             {/* SUN */}
             <motion.div
