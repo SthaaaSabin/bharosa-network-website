@@ -108,7 +108,7 @@ export const products: Product[] = [
         link: '/products/5',
         themeColor: '#8B5CF6', // Purple
         client: 'Bharosa Network Pvt Ltd',
-        timeline: '9 Months',
+        timeline: 'In Progress',
         role: 'Portal Development, Membership System',
         challenge: 'REBAN needed a unified digital presence to manage its widely distributed membership, coordinate industry events, and promote culinary tourism standards across Nepal.',
         solution: 'We developed a comprehensive association portal. It features a member directory, event management system for festivals, news portal for industry updates, and a resource center for compliance and standards.',
@@ -134,7 +134,7 @@ export const products: Product[] = [
         themeColor: '#D4B59E', // Darker Peachy Beige
         website: 'https://moletole.com/',
         client: 'Bharosa Network Pvt Ltd',
-        timeline: 'In Progress',
+        timeline: '10 Months',
         role: 'Platform Development',
         challenge: 'Fixed-price e-commerce does not capture the vibrant bargaining culture of local markets. Buyers and sellers needed a digital space that allows for real-time negotiation and fair price discovery.',
         solution: 'Moletole enables dynamic pricing through a real-time bidding and bargaining engine. It empowers users to negotiate deals on products and services, bridging the gap between traditional commerce and digital convenience.',
