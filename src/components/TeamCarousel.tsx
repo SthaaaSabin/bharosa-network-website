@@ -9,7 +9,7 @@ const ORIGINAL_MEMBERS = [
         id: 1,
         name: "Sabin Shrestha",
         role: "Junior Frontend Developer",
-        bio: "Built and designed the company’s website frontend, focusing on clean UI, responsiveness, and modern web standards. A fast learner with strong attention to design and detail.",
+        bio: "Built and designed the company’s website frontend, focusing on clean UI, responsiveness.",
         image: "/team-sabin.jpg"
     },
     {
