@@ -1,7 +1,9 @@
 "use client";
 
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useRef } from 'react';
+import { motion, AnimatePresence } from 'framer-motion';
 import styles from './Capability.module.css';
+
 interface ExpertiseItem {
     id: number;
     title: string;
@@ -57,77 +59,143 @@ const expertiseData: ExpertiseItem[] = [
 
 const Capability = () => {
     const [activeIndex, setActiveIndex] = useState(0);
+    const [isMobile, setIsMobile] = useState(false);
+    const timerRef = useRef<NodeJS.Timeout | null>(null);
 
     useEffect(() => {
-        const interval = setInterval(() => {
-            setActiveIndex((current) => (current + 1) % expertiseData.length);
-        }, 3000);
+        const checkMobile = () => setIsMobile(window.innerWidth <= 768);
+        checkMobile();
+        window.addEventListener('resize', checkMobile);
+        return () => window.removeEventListener('resize', checkMobile);
+    }, []);
 
-        return () => clearInterval(interval);
+    const resetTimer = () => {
+        if (timerRef.current) clearInterval(timerRef.current);
+        timerRef.current = setInterval(() => {
+            setActiveIndex((current) => (current + 1) % expertiseData.length);
+        }, 5000);
+    };
+
+    useEffect(() => {
+        resetTimer();
+        return () => {
+            if (timerRef.current) clearInterval(timerRef.current);
+        };
     }, []);
 
     const handleDotClick = (index: number) => {
         setActiveIndex(index);
+        resetTimer();
     };
 
-    const getCardStyle = (index: number) => {
-        if (index === activeIndex) return `${styles.card} ${styles.active}`;
+    const handleNext = () => {
+        setActiveIndex((prev) => (prev + 1) % expertiseData.length);
+        resetTimer();
+    };
 
-        const prevIndex = (activeIndex - 1 + expertiseData.length) % expertiseData.length;
-        const nextIndex = (activeIndex + 1) % expertiseData.length;
-
-        if (index === prevIndex) return `${styles.card} ${styles.prev}`;
-        if (index === nextIndex) return `${styles.card} ${styles.next}`;
-
-        return `${styles.card} ${styles.hidden}`;
+    const handlePrev = () => {
+        setActiveIndex((prev) => (prev - 1 + expertiseData.length) % expertiseData.length);
+        resetTimer();
     };
 
     return (
-        <section id="expertise" className={`section ${styles.capability}`}>
-            {/* Background Layer that changes color based on active slide */}
-            <div
+        <section id="expertise" className={styles.capability}>
+            {/* Optimized Background Layer */}
+            <motion.div
                 className={styles.backgroundLayer}
-                style={{ backgroundColor: expertiseData[activeIndex].color }}
+                initial={false}
+                animate={{ backgroundColor: expertiseData[activeIndex].color }}
+                transition={{ duration: 0.8 }}
             />
 
             <div className={styles.container}>
                 <div className={styles.header}>
-                    <h2 className={styles.headline}>Our Expertise</h2>
-                    <p className={styles.subheadline}>
+                    <motion.h2
+                        className={styles.headline}
+                        initial={{ opacity: 0, y: 20 }}
+                        whileInView={{ opacity: 1, y: 0 }}
+                        viewport={{ once: true }}
+                    >
+                        Our Expertise
+                    </motion.h2>
+                    <motion.p
+                        className={styles.subheadline}
+                        initial={{ opacity: 0, y: 20 }}
+                        whileInView={{ opacity: 1, y: 0 }}
+                        viewport={{ once: true }}
+                        transition={{ delay: 0.2 }}
+                    >
                         Delivering outcome-focused solutions across diverse industries.
-                    </p>
+                    </motion.p>
                 </div>
 
                 <div className={styles.carouselWrapper}>
-                    {expertiseData.map((item, index) => (
-                        <div
-                            key={item.id}
-                            className={getCardStyle(index)}
-                            onClick={() => setActiveIndex(index)}
-                        >
-                            {item.image ? (
-                                <div
-                                    className={styles.cardImage}
-                                    style={{
-                                        backgroundImage: `url(${item.image})`,
-                                        backgroundSize: 'cover',
-                                        backgroundPosition: 'center'
-                                    }}
-                                />
-                            ) : (
-                                <div
-                                    className={styles.cardImage}
-                                    style={{ backgroundColor: item.color }}
-                                />
-                            )}
-                            <div className={styles.cardOverlay} />
+                    <div className={styles.cardsContainer}>
+                        <AnimatePresence mode="popLayout" initial={false}>
+                            {expertiseData.map((item, index) => {
+                                const isCenter = index === activeIndex;
+                                const isPrev = index === (activeIndex - 1 + expertiseData.length) % expertiseData.length;
+                                const isNext = index === (activeIndex + 1) % expertiseData.length;
 
-                            <div className={styles.cardContent}>
-                                <h3 className={styles.cardTitle}>{item.title}</h3>
-                                <p className={styles.cardDesc}>{item.description}</p>
-                            </div>
-                        </div>
-                    ))}
+                                if (!isCenter && !isPrev && !isNext && !isMobile) return null;
+                                if (!isCenter && isMobile) return null;
+
+                                return (
+                                    <motion.div
+                                        key={item.id}
+                                        layout
+                                        initial={{
+                                            opacity: 0,
+                                            scale: 0.8,
+                                            x: isNext ? 300 : isPrev ? -300 : 0
+                                        }}
+                                        animate={{
+                                            opacity: isCenter ? 1 : 0.4,
+                                            scale: isCenter ? 1 : 0.85,
+                                            x: isCenter ? 0 : (isPrev ? (isMobile ? -100 : -350) : (isMobile ? 100 : 350)),
+                                            zIndex: isCenter ? 10 : 5,
+                                            filter: isCenter ? "blur(0px)" : "blur(2px)"
+                                        }}
+                                        exit={{ opacity: 0, scale: 0.5 }}
+                                        transition={{
+                                            type: "spring",
+                                            stiffness: 260,
+                                            damping: 25
+                                        }}
+                                        className={`${styles.card} ${isCenter ? styles.active : ''}`}
+                                        onClick={() => !isCenter && handleDotClick(index)}
+                                        drag={isMobile ? "x" : false}
+                                        dragConstraints={{ left: 0, right: 0 }}
+                                        onDragEnd={(_, info) => {
+                                            if (info.offset.x > 50) handlePrev();
+                                            else if (info.offset.x < -50) handleNext();
+                                        }}
+                                    >
+                                        <div
+                                            className={styles.cardImage}
+                                            style={{
+                                                backgroundImage: item.image ? `url(${item.image})` : 'none',
+                                                backgroundColor: item.image ? 'transparent' : item.color,
+                                                backgroundSize: 'cover',
+                                                backgroundPosition: 'center'
+                                            }}
+                                        />
+                                        <div className={styles.cardOverlay} />
+
+                                        <div className={styles.cardContent}>
+                                            <h3 className={styles.cardTitle}>{item.title}</h3>
+                                            <motion.p
+                                                className={styles.cardDesc}
+                                                animate={{ opacity: isCenter ? 1 : 0 }}
+                                            >
+                                                {item.description}
+                                            </motion.p>
+                                        </div>
+                                    </motion.div>
+                                );
+                            })}
+                        </AnimatePresence>
+                    </div>
                 </div>
 
                 <div className={styles.indicators}>
