@@ -1,0 +1,482 @@
+{
+    "intents": [
+        {
+            "tag": "greeting",
+            "keywords": [
+                "hi",
+                "hello",
+                "hey",
+                "greetings",
+                "hola",
+                "good morning",
+                "good evening",
+                "yo",
+                "wassup",
+                "sup"
+            ],
+            "responses": [
+                {
+                    "text": "Hey! 👋 How can I help you today?"
+                },
+                {
+                    "text": "Hello! Welcome to Bharosa Network. What can I do for you?"
+                },
+                {
+                    "text": "Hi there! Looking for something specific?"
+                }
+            ]
+        },
+        {
+            "tag": "about",
+            "keywords": [
+                "what is bharosa",
+                "about bharosa",
+                "what do you do",
+                "tell me about",
+                "who are you",
+                "what is this company",
+                "what does bharosa do",
+                "about this company",
+                "know about",
+                "info",
+                "information",
+                "explain",
+                "describe"
+            ],
+            "responses": [
+                {
+                    "text": "Bharosa Network builds enterprise-grade digital platforms. We transform businesses through custom web development, mobile apps, and scalable backend systems. From online stores to full-scale digital infrastructure—we make it happen.",
+                    "actions": [
+                        {
+                            "label": "View Our Work",
+                            "type": "navigate",
+                            "actionKey": "NAV_PROJECTS"
+                        },
+                        {
+                            "label": "Our Services",
+                            "type": "navigate",
+                            "actionKey": "NAV_EXPERTISE"
+                        }
+                    ]
+                },
+                {
+                    "text": "We're Bharosa Network—a team of engineers building the digital backbone for modern businesses. We specialize in mobility platforms, e-commerce solutions, and custom software development.",
+                    "actions": [
+                        {
+                            "label": "See Projects",
+                            "type": "navigate",
+                            "actionKey": "NAV_PROJECTS"
+                        },
+                        {
+                            "label": "Meet the Team",
+                            "type": "navigate",
+                            "actionKey": "NAV_TEAM"
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "tag": "team",
+            "keywords": [
+                "team",
+                "developer",
+                "engineer",
+                "staff",
+                "people",
+                "sabin",
+                "rojan",
+                "sahan",
+                "samrat",
+                "ishan",
+                "who works here",
+                "who are you",
+                "members",
+                "founder",
+                "ceo",
+                "leadership"
+            ],
+            "responses": [
+                {
+                    "text": "Our team consists of talented engineers working across web, mobile, and backend development. Would you like to meet them?",
+                    "actions": [
+                        {
+                            "label": "Meet the Team",
+                            "type": "navigate",
+                            "actionKey": "NAV_TEAM"
+                        }
+                    ]
+                },
+                {
+                    "text": "We have a passionate group of developers building digital platforms. Let me take you to the team page!",
+                    "actions": [
+                        {
+                            "label": "View Team",
+                            "type": "navigate",
+                            "actionKey": "NAV_TEAM"
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "tag": "kashree",
+            "keywords": [
+                "kashree",
+                "khasree",
+                "kasree",
+                "direct me to kashree",
+                "show kashree",
+                "open kashree",
+                "take me to kashree"
+            ],
+            "responses": [
+                {
+                    "text": "Taking you to Kashree! It's one of our e-commerce projects.",
+                    "actions": [
+                        {
+                            "label": "View Kashree",
+                            "type": "navigate",
+                            "actionKey": "NAV_KASHREE"
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "tag": "projects",
+            "keywords": [
+                "project",
+                "work",
+                "portfolio",
+                "case study",
+                "app",
+                "website",
+                "products",
+                "product",
+                "what have you built",
+                "e-sawari",
+                "sawari",
+                "utpadak",
+                "hamro food",
+                "moletole",
+                "gharsacho",
+                "reban",
+                "show me",
+                "see",
+                "view",
+                "where can i see",
+                "open",
+                "example",
+                "demo"
+            ],
+            "responses": [
+                {
+                    "text": "We've built enterprise platforms across Mobility, AgriTech, and Food delivery. Check out our work:",
+                    "actions": [
+                        {
+                            "label": "View All Projects",
+                            "type": "navigate",
+                            "actionKey": "NAV_PROJECTS"
+                        },
+                        {
+                            "label": "E-sawari",
+                            "type": "navigate",
+                            "actionKey": "NAV_PROJECT_1"
+                        },
+                        {
+                            "label": "Utpadak",
+                            "type": "navigate",
+                            "actionKey": "NAV_PROJECT_2"
+                        },
+                        {
+                            "label": "Hamro Food",
+                            "type": "navigate",
+                            "actionKey": "NAV_PROJECT_7"
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "tag": "services",
+            "keywords": [
+                "service",
+                "build",
+                "offer",
+                "tech stack",
+                "capabilities",
+                "expertise",
+                "web development",
+                "mobile app",
+                "backend",
+                "online store",
+                "ecommerce",
+                "website",
+                "development",
+                "design",
+                "ui",
+                "ux",
+                "app development",
+                "software"
+            ],
+            "responses": [
+                {
+                    "text": "We specialize in building digital infrastructure. Our core expertise includes:",
+                    "actions": [
+                        {
+                            "label": "Our Expertise",
+                            "type": "navigate",
+                            "actionKey": "NAV_EXPERTISE"
+                        },
+                        {
+                            "label": "Web Development",
+                            "type": "navigate",
+                            "actionKey": "NAV_EXPERTISE"
+                        },
+                        {
+                            "label": "Mobile Apps",
+                            "type": "navigate",
+                            "actionKey": "NAV_EXPERTISE"
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "tag": "pricing",
+            "keywords": [
+                "price",
+                "pricing",
+                "cost",
+                "how much",
+                "expensive",
+                "budget",
+                "affordable",
+                "rate",
+                "rates",
+                "charge",
+                "fee",
+                "payment"
+            ],
+            "responses": [
+                {
+                    "text": "Pricing varies based on project scope and requirements. We'd love to discuss your specific needs and provide a custom quote!",
+                    "actions": [
+                        {
+                            "label": "Contact Us",
+                            "type": "navigate",
+                            "actionKey": "NAV_CONTACT"
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "tag": "process",
+            "keywords": [
+                "process",
+                "how do you work",
+                "workflow",
+                "development process",
+                "steps",
+                "timeline",
+                "how long",
+                "duration",
+                "delivery",
+                "method",
+                "approach"
+            ],
+            "responses": [
+                {
+                    "text": "We follow an agile development process tailored to each project. Timelines vary based on scope, but we keep you updated every step of the way. Want to discuss your project?",
+                    "actions": [
+                        {
+                            "label": "Contact Us",
+                            "type": "navigate",
+                            "actionKey": "NAV_CONTACT"
+                        },
+                        {
+                            "label": "View Our Work",
+                            "type": "navigate",
+                            "actionKey": "NAV_PROJECTS"
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "tag": "technologies",
+            "keywords": [
+                "technology",
+                "tech",
+                "stack",
+                "framework",
+                "language",
+                "react",
+                "node",
+                "python",
+                "flutter",
+                "next.js",
+                "database",
+                "cloud",
+                "aws",
+                "tools"
+            ],
+            "responses": [
+                {
+                    "text": "We work with modern tech stacks including React, Next.js, Node.js, Flutter, and cloud infrastructure. Our expertise section has more details!",
+                    "actions": [
+                        {
+                            "label": "Our Expertise",
+                            "type": "navigate",
+                            "actionKey": "NAV_EXPERTISE"
+                        },
+                        {
+                            "label": "View Projects",
+                            "type": "navigate",
+                            "actionKey": "NAV_PROJECTS"
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "tag": "hiring",
+            "keywords": [
+                "hire",
+                "hiring",
+                "job",
+                "jobs",
+                "career",
+                "careers",
+                "work with you",
+                "join",
+                "opening",
+                "vacancy",
+                "apply",
+                "application",
+                "intern",
+                "internship"
+            ],
+            "responses": [
+                {
+                    "text": "We're not actively hiring right now, but we'd love to hear from you! Feel free to reach out if you're interested in future opportunities.",
+                    "actions": [
+                        {
+                            "label": "Contact Us",
+                            "type": "navigate",
+                            "actionKey": "NAV_CONTACT"
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "tag": "contact",
+            "keywords": [
+                "contact",
+                "email",
+                "partner",
+                "quote",
+                "support",
+                "call",
+                "reach",
+                "get in touch",
+                "talk",
+                "discuss",
+                "message",
+                "inquiry"
+            ],
+            "responses": [
+                {
+                    "text": "We'd love to hear from you! You can reach out via the contact section.",
+                    "actions": [
+                        {
+                            "label": "Contact Us",
+                            "type": "navigate",
+                            "actionKey": "NAV_CONTACT"
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "tag": "thanks",
+            "keywords": [
+                "thanks",
+                "thank you",
+                "thx",
+                "ty",
+                "appreciate",
+                "helpful",
+                "great",
+                "awesome",
+                "cool",
+                "nice"
+            ],
+            "responses": [
+                {
+                    "text": "You're welcome! Let me know if you need anything else. 😊"
+                },
+                {
+                    "text": "Happy to help! Feel free to ask if you have more questions."
+                },
+                {
+                    "text": "Glad I could assist! Anything else I can help with?"
+                }
+            ]
+        },
+        {
+            "tag": "fallback",
+            "keywords": [],
+            "responses": [
+                {
+                    "text": "I'm not exactly sure about that, but I can take you to the right place.",
+                    "actions": [
+                        {
+                            "label": "View Our Work",
+                            "type": "navigate",
+                            "actionKey": "NAV_PROJECTS"
+                        },
+                        {
+                            "label": "Meet the Team",
+                            "type": "navigate",
+                            "actionKey": "NAV_TEAM"
+                        },
+                        {
+                            "label": "Contact Us",
+                            "type": "navigate",
+                            "actionKey": "NAV_CONTACT"
+                        }
+                    ]
+                },
+                {
+                    "text": "That's a great question. While I'm still learning, our team can definitely help you!",
+                    "actions": [
+                        {
+                            "label": "Contact Support",
+                            "type": "navigate",
+                            "actionKey": "NAV_CONTACT"
+                        }
+                    ]
+                },
+                {
+                    "text": "Hmm, I'm not completely sure about that. Let me connect you with someone who can help!",
+                    "actions": [
+                        {
+                            "label": "Contact Us",
+                            "type": "navigate",
+                            "actionKey": "NAV_CONTACT"
+                        },
+                        {
+                            "label": "See What We Do",
+                            "type": "navigate",
+                            "actionKey": "NAV_EXPERTISE"
+                        }
+                    ]
+                }
+            ]
+        }
+    ]
+}

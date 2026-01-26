@@ -27,6 +27,11 @@
     letter-spacing: -0.01em;
 }
 
+.logoImage {
+    display: block;
+    object-fit: contain;
+}
+
 .positioning {
     opacity: 0.6;
     line-height: 1.6;

@@ -6,7 +6,7 @@ import SplashCursor from './SplashCursor';
 
 const EcommerceSection = () => {
     return (
-        <section className={styles.section}>
+        <section id="kashree" className={styles.section}>
             {/* Background Animation Layer */}
             <div style={{ position: 'absolute', top: 0, left: 0, width: '100%', height: '100%', zIndex: 0 }}>
                 <SplashCursor />

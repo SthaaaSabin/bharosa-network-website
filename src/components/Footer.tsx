@@ -2,6 +2,7 @@
 
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
+import Image from 'next/image';
 import styles from './Footer.module.css';
 import SplashCursor from './SplashCursor';
 
@@ -22,7 +23,14 @@ const Footer = () => {
                     <div className={styles.top}>
                         {/* Column 1: Brand & Positioning */}
                         <div className={styles.column} style={{ flex: '1.5' }}>
-                            <h3 className={styles.brandName}>Bharosa Network</h3>
+                            <Image
+                                src="/bharosa-logo-v2.png"
+                                alt="Bharosa Network"
+                                width={80}
+                                height={80}
+                                className={styles.logoImage}
+                                style={{ marginBottom: '1rem' }}
+                            />
                             <p className={styles.positioning}>
                                 Enterprise-grade digital infrastructure for a connected world.
                             </p>
@@ -67,9 +75,9 @@ const Footer = () => {
                         {/* Column 4: Contact */}
                         <div className={styles.column}>
                             <h4 className={styles.columnTitle}>Contact</h4>
-                            <p className={styles.contactItem}><a href="mailto:hello@bharosa.network">hello@bharosa.network</a></p>
-                            <p className={styles.contactItem} style={{ marginTop: '0.5rem', opacity: 0.6 }}>San Francisco, CA</p>
-                            <a href="mailto:hello@bharosa.network" className={styles.inquiryLink}>Partner with us →</a>
+                            <p className={styles.contactItem}><a href="">Bharosanet@gmail.com</a></p>
+                            <p className={styles.contactItem} style={{ marginTop: '0.5rem', opacity: 0.6 }}>Jwagal, Kathmandu, Nepal</p>
+                            <a href="Bharosanet@gmail.com" className={styles.inquiryLink}>Partner with us →</a>
                         </div>
                     </div>
 

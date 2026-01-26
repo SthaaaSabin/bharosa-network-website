@@ -1,0 +1,11 @@
+{
+    "NAV_HOME": "/",
+    "NAV_TEAM": "/#team",
+    "NAV_PROJECTS": "/#work",
+    "NAV_EXPERTISE": "/#expertise",
+    "NAV_CONTACT": "/#footer",
+    "NAV_KASHREE": "/#kashree",
+    "NAV_PROJECT_1": "/products/1",
+    "NAV_PROJECT_2": "/products/2",
+    "NAV_PROJECT_7": "/products/7"
+}

@@ -1,23 +1,44 @@
 "use client";
 
 import React, { useState, useRef, useEffect } from "react";
+import { useRouter } from "next/navigation";
 import styles from "./AssistantWidget.module.css";
+import responsesData from "../data/responses.json";
+import routeMapData from "../data/routeMap.json";
 
-type Message = {
+// Type Definitions
+type ActionType = "navigate" | "external";
+
+interface Action {
+    label: string;
+    type: ActionType;
+    actionKey: string;
+}
+
+interface Response {
+    text: string;
+    actions?: Action[];
+}
+
+interface Intent {
+    tag: string;
+    keywords: string[];
+    responses: Response[];
+}
+
+interface Message {
     id: number;
     text: string;
     sender: "user" | "bot";
-};
+    actions?: Action[];
+}
 
-const CANNED_RESPONSES = [
-    "Bharosa Network builds multiple digital platforms across industries.",
-    "Our products include mobility, commerce, and enterprise systems.",
-    "For partnerships, please use the contact section.",
-    "I'm just a prototype resident in the browser, but I'm learning fast!",
-    "That's a great question about our enterprise capabilities.",
-];
+// Data Casting
+const INTENTS: Intent[] = responsesData.intents as Intent[];
+const ROUTE_MAP: Record<string, string> = routeMapData;
 
 export default function AssistantWidget() {
+    const router = useRouter();
     const [isOpen, setIsOpen] = useState(false);
     const [messages, setMessages] = useState<Message[]>([
         {
@@ -39,11 +60,118 @@ export default function AssistantWidget() {
         scrollToBottom();
     }, [messages, isOpen]);
 
+    // --- Text Normalization ---
+    const normalizeText = (text: string): string => {
+        let normalized = text.toLowerCase();
+
+        // Common shortforms
+        const replacements: Record<string, string> = {
+            'abt': 'about',
+            'btw': 'by the way',
+            'rn': 'right now',
+            'u': 'you',
+            'r': 'are',
+            'ur': 'your',
+            'pls': 'please',
+            'plz': 'please',
+            'thx': 'thanks',
+            'ty': 'thank you',
+            'np': 'no problem',
+            'idk': "i don't know",
+            'imo': 'in my opinion',
+            'fyi': 'for your information',
+            'asap': 'as soon as possible',
+            'brb': 'be right back'
+        };
+
+        // Replace shortforms with full words
+        for (const [short, full] of Object.entries(replacements)) {
+            const regex = new RegExp(`\\b${short}\\b`, 'gi');
+            normalized = normalized.replace(regex, full);
+        }
+
+        return normalized;
+    };
+
+    // --- Intent Logic ---
+
+    const getBotReply = (text: string): Response => {
+        const lowerInput = normalizeText(text);
+        let bestIntent: Intent | null = null;
+        let maxScore = 0;
+        let maxKeywordLength = 0;
+
+        // Loop through all intents to find the best match
+        for (const intent of INTENTS) {
+            if (intent.tag === "fallback") continue; // Skip fallback in scoring
+
+            let score = 0;
+            let longestMatch = 0;
+
+            for (const keyword of intent.keywords) {
+                if (lowerInput.includes(keyword)) {
+                    score++;
+                    if (keyword.length > longestMatch) {
+                        longestMatch = keyword.length;
+                    }
+                }
+            }
+
+            // Scoring Logic: Prioritize most hits, then longest keyword
+            if (score > 0) {
+                if (score > maxScore) {
+                    maxScore = score;
+                    maxKeywordLength = longestMatch;
+                    bestIntent = intent;
+                } else if (score === maxScore) {
+                    if (longestMatch > maxKeywordLength) {
+                        maxKeywordLength = longestMatch;
+                        bestIntent = intent;
+                    }
+                }
+            }
+        }
+
+        // Use Fallback if no match found
+        if (!bestIntent) {
+            bestIntent = INTENTS.find(i => i.tag === "fallback") || INTENTS[0];
+        }
+
+        // Randomize Response from matched intent
+        const randomIndex = Math.floor(Math.random() * bestIntent.responses.length);
+        return bestIntent.responses[randomIndex];
+    };
+
+    // --- Action Logic ---
+
+    const handleActionClick = (action: Action) => {
+        const { type, actionKey } = action;
+        let href = ROUTE_MAP[actionKey];
+
+        // Fallback Logic for missing keys in RouteMap
+        if (!href) {
+            if (actionKey.includes("TEAM")) href = "/#team";
+            else if (actionKey.includes("PROJECT")) href = "/#work";
+            else if (actionKey.includes("CONTACT")) href = "/#footer";
+            else href = "/"; // Default home
+        }
+
+        if (type === "external") {
+            window.open(href, "_blank");
+        } else {
+            router.push(href);
+            // Optional: Close widget on navigation if on mobile or distracting
+            // setIsOpen(false); 
+        }
+    };
+
+    // --- Event Handlers ---
+
     const handleSendMessage = (e?: React.FormEvent) => {
         e?.preventDefault();
         if (!inputText.trim()) return;
 
-        // Add User Message
+        // 1. Add User Message
         const userMsg: Message = {
             id: Date.now(),
             text: inputText,
@@ -51,19 +179,20 @@ export default function AssistantWidget() {
         };
 
         setMessages((prev) => [...prev, userMsg]);
+        const currentInput = inputText;
         setInputText("");
 
-        // Simulate Bot Response
+        // 2. Process Bot Response
         setTimeout(() => {
-            const randomResponse =
-                CANNED_RESPONSES[Math.floor(Math.random() * CANNED_RESPONSES.length)];
+            const reply = getBotReply(currentInput);
             const botMsg: Message = {
                 id: Date.now() + 1,
-                text: randomResponse,
+                text: reply.text,
                 sender: "bot",
+                actions: reply.actions
             };
             setMessages((prev) => [...prev, botMsg]);
-        }, 1000);
+        }, 600);
     };
 
     return (
@@ -75,7 +204,7 @@ export default function AssistantWidget() {
                         <div>
                             <div className={styles.headerTitle}>Bharosa Assistant</div>
                             <div className={styles.headerSubtitle}>
-                                Ask anything about our platforms
+                                Ask about our team, projects, or services
                             </div>
                         </div>
                         <button
@@ -91,10 +220,24 @@ export default function AssistantWidget() {
                         {messages.map((msg) => (
                             <div
                                 key={msg.id}
-                                className={`${styles.message} ${msg.sender === "user" ? styles.userMessage : styles.botMessage
-                                    }`}
+                                className={`${styles.message} ${msg.sender === "user" ? styles.userMessage : styles.botMessage}`}
                             >
                                 {msg.text}
+
+                                {/* Action Chips */}
+                                {msg.actions && msg.actions.length > 0 && (
+                                    <div className={styles.actionButtons}>
+                                        {msg.actions.map((action, idx) => (
+                                            <button
+                                                key={idx}
+                                                className={styles.actionButton}
+                                                onClick={() => handleActionClick(action)}
+                                            >
+                                                {action.label}
+                                            </button>
+                                        ))}
+                                    </div>
+                                )}
                             </div>
                         ))}
                         <div ref={messagesEndRef} />

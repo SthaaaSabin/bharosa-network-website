@@ -114,6 +114,35 @@
     border-bottom-left-radius: 2px;
 }
 
+/* Message Actions */
+.actionButtons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-top: 0.75rem;
+}
+
+.actionButton {
+    background-color: #f1f5f9;
+    border: 1px solid #e2e8f0;
+    color: var(--color-primary);
+    padding: 0.4rem 0.75rem;
+    border-radius: 16px;
+    font-size: 0.8rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.2s;
+    position: relative;
+    z-index: 10;
+    pointer-events: auto;
+}
+
+.actionButton:hover {
+    background-color: var(--color-accent);
+    color: white;
+    border-color: var(--color-accent);
+}
+
 /* Input Area */
 .inputArea {
     padding: 1rem;
