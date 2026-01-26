@@ -30,12 +30,6 @@ const Hero = () => {
                     </div>
                 </div>
 
-                {/* AI Chat Button (Positioned Bottom Left) */}
-                <button className={styles.aiChatBtn} aria-label="AI Assistant" onClick={() => alert("AI Assistant: How can I help you navigate Bharosa Network?")}>
-                    <svg viewBox="0 0 24 24" width="24" height="24" fill="#000">
-                        <path d="M20,2H4C2.9,2,2,2.9,2,4v18l4-4h14c1.1,0,2-0.9,2-2V4C22,2.9,21.1,2,20,2z M9,11H7V9h2V11z M13,11h-2V9h2V11z M17,11h-2V9h2V11z" />
-                    </svg>
-                </button>
             </div>
         </section>
     );
