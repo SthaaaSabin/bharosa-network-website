@@ -1,0 +1,65 @@
+{
+    "company": {
+        "name": "Bharosa Network Pvt Ltd",
+        "description": "Bharosa Network builds enterprise-grade digital platforms. We transform businesses through custom web development, mobile apps, and scalable backend systems.",
+        "location": "Jwagal, Kathmandu, Nepal",
+        "email": "bharosanet@gmail.com"
+    },
+    "team": [
+        {
+            "id": 1,
+            "name": "Sabin Shrestha",
+            "role": "Junior Frontend Developer",
+            "bio": "Built and designed the company’s website frontend, focusing on clean UI, responsiveness.",
+            "image": "/team-sabin.jpg",
+            "keywords": [
+                "sabin",
+                "sabin shrestha"
+            ]
+        },
+        {
+            "id": 2,
+            "name": "Rojan Dhungel",
+            "role": "Senior Frontend Developer",
+            "bio": "Leads frontend development across multiple projects, delivering scalable, high-performance, and user-focused web experiences.",
+            "image": "/team-rojan.jpg",
+            "keywords": [
+                "rojan",
+                "rojan dhungel"
+            ]
+        },
+        {
+            "id": 3,
+            "name": "Sahan Sharma",
+            "role": "Backend Developer",
+            "bio": "Develops and maintains secure, scalable backend systems, ensuring performance, reliability, and smooth data handling.",
+            "image": "/team-sahan.png",
+            "keywords": [
+                "sahan",
+                "sahan sharma"
+            ]
+        },
+        {
+            "id": 4,
+            "name": "Samrat Bohora",
+            "role": "Flutter & Dart Developer",
+            "bio": "Builds cross-platform mobile applications using Flutter and Dart, focusing on performance, usability, and modern app design.",
+            "image": "/team-samrat.jpg",
+            "keywords": [
+                "samrat",
+                "samrat bohora"
+            ]
+        },
+        {
+            "id": 5,
+            "name": "Ishan Bhusal",
+            "role": "Senior Backend Developer",
+            "bio": "Architects core backend systems, oversees security, and ensures the stability and reliability of major company projects.",
+            "image": "/team-ishan.jpg",
+            "keywords": [
+                "ishan",
+                "ishan bhusal"
+            ]
+        }
+    ]
+}

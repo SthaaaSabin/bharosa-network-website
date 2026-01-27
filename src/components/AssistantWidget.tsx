@@ -5,6 +5,7 @@ import { useRouter } from "next/navigation";
 import styles from "./AssistantWidget.module.css";
 import responsesData from "../data/responses.json";
 import routeMapData from "../data/routeMap.json";
+import bharosaData from "../data/bharosa_data.json";
 
 // Type Definitions
 type ActionType = "navigate" | "external";
@@ -97,6 +98,27 @@ export default function AssistantWidget() {
 
     const getBotReply = (text: string): Response => {
         const lowerInput = normalizeText(text);
+
+        // 1. Check Knowledge Base (bharosa_data.json)
+        // Check for Team Members
+        for (const member of bharosaData.team) {
+            for (const keyword of member.keywords) {
+                if (lowerInput.includes(keyword)) {
+                    return {
+                        text: `${member.name} is our ${member.role}. ${member.bio}`,
+                        actions: [{ label: "View Profile", type: "navigate", actionKey: "NAV_TEAM" }]
+                    };
+                }
+            }
+        }
+
+        // Check for Company Info
+        if (lowerInput.includes("email") || lowerInput.includes("contact")) {
+            // Let generic intent handle this for now, or override here
+        }
+
+
+        // 2. Standard Intent Matching (Existing Logic)
         let bestIntent: Intent | null = null;
         let maxScore = 0;
         let maxKeywordLength = 0;
