@@ -75,9 +75,9 @@ const Footer = () => {
                         {/* Column 4: Contact */}
                         <div className={styles.column}>
                             <h4 className={styles.columnTitle}>Contact</h4>
-                            <p className={styles.contactItem}><a href="mailto:bharosanet@gmail.com">bharosanet@gmail.com</a></p>
+                            <p className={styles.contactItem}><a href="mailto:bharosanet@gmail.com" target="_blank" rel="noopener noreferrer">bharosanet@gmail.com</a></p>
                             <p className={styles.contactItem} style={{ marginTop: '0.5rem', opacity: 0.6 }}>Jwagal, Kathmandu, Nepal</p>
-                            <a href="mailto:bharosanet@gmail.com" className={styles.inquiryLink}>Partner with us →</a>
+                            <a href="mailto:bharosanet@gmail.com" className={styles.inquiryLink} target="_blank" rel="noopener noreferrer">Partner with us →</a>
                         </div>
                     </div>
 
