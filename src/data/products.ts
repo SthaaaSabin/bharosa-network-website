@@ -107,6 +107,7 @@ export const products: Product[] = [
         category: 'Association Platform',
         link: '/products/5',
         themeColor: '#8B5CF6', // Purple
+        website: 'https://rebannepal.com/',
         client: 'Bharosa Network Pvt Ltd',
         timeline: 'In Progress',
         role: 'Portal Development, Membership System',
