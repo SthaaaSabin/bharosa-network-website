@@ -1,0 +1,41 @@
+http:
+  routers:
+    bharosa-backend-api:
+      rule: "(Host(`bharosanetwork.com`) || Host(`www.bharosanetwork.com`)) && (PathPrefix(`/api/login`) || PathPrefix(`/api/data`) || PathPrefix(`/api/upload`) || PathPrefix(`/api/messages`))"
+      entryPoints: [websecure]
+      service: bharosa-backend
+      priority: 100
+      tls: { certResolver: myresolver }
+      middlewares: [www-redirect, secure-headers, compress-middleware]
+    
+    bharosa-backend-uploads:
+      rule: "(Host(`bharosanetwork.com`) || Host(`www.bharosanetwork.com`)) && PathPrefix(`/uploads`)"
+      entryPoints: [websecure]
+      service: bharosa-backend
+      priority: 100
+      tls: { certResolver: myresolver }
+      middlewares: [www-redirect, secure-headers, compress-middleware]
+    
+    bharosa-frontend:
+      rule: "Host(`bharosanetwork.com`) || Host(`www.bharosanetwork.com`)"
+      entryPoints: [websecure]
+      service: bharosa-frontend
+      priority: 10
+      tls: { certResolver: myresolver }
+      middlewares: [www-redirect, secure-headers, compress-middleware]
+
+  services:
+    bharosa-frontend:
+      loadBalancer:
+        servers: [{ url: "http://bharosa-frontend:3000" }]
+        healthCheck:
+          path: /
+          interval: 60s
+          timeout: 10s
+    bharosa-backend:
+      loadBalancer:
+        servers: [{ url: "http://bharosa-backend:8080" }]
+        healthCheck:
+          path: /api/data/health
+          interval: 60s
+          timeout: 10s

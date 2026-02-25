@@ -1,0 +1,47 @@
+{
+    "intents": [
+        {
+            "tag": "greeting",
+            "keywords": [
+                "hello",
+                "hi",
+                "hey",
+                "greetings"
+            ],
+            "responses": [
+                {
+                    "text": "Hello! I'm the Bharosa Network Assistant. How can I help you today?",
+                    "actions": [
+                        {
+                            "label": "Explore Solutions",
+                            "type": "navigate",
+                            "actionKey": "/#expertise"
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "tag": "mobility",
+            "keywords": [
+                "ride hailing",
+                "transport",
+                "mobility",
+                "sawari",
+                "taxi"
+            ],
+            "responses": [
+                {
+                    "text": "We provide enterprise-grade mobility solutions like E-sawari. Would you like to see our mobility products?",
+                    "actions": [
+                        {
+                            "label": "View E-sawari",
+                            "type": "navigate",
+                            "actionKey": "/products/1"
+                        }
+                    ]
+                }
+            ]
+        }
+    ]
+}

@@ -1,0 +1,85 @@
+.container {
+    max-width: 1000px;
+}
+
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 3rem;
+}
+
+.title {
+    font-size: 1.5rem;
+    font-weight: 700;
+}
+
+.addBtn {
+    background: #3b82f6;
+    color: #fff;
+    text-decoration: none;
+    padding: 0.75rem 1.5rem;
+    border-radius: 10px;
+    font-size: 0.875rem;
+    font-weight: 600;
+    transition: all 0.2s;
+}
+
+.addBtn:hover {
+    background: #2563eb;
+    transform: translateY(-2px);
+}
+
+.memberList {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+.memberCard {
+    background: #0f172a;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    padding: 1.5rem 2rem;
+    border-radius: 16px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.memberInfo {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+}
+
+.memberName {
+    font-size: 1.125rem;
+    font-weight: 600;
+}
+
+.memberRole {
+    font-size: 0.875rem;
+    color: #94a3b8;
+}
+
+.actions {
+    display: flex;
+    gap: 1rem;
+    align-items: center;
+}
+
+.editBtn {
+    color: #3b82f6;
+    text-decoration: none;
+    font-size: 0.875rem;
+    font-weight: 600;
+}
+
+.deleteBtn {
+    background: none;
+    border: none;
+    color: #f87171;
+    font-size: 0.875rem;
+    font-weight: 600;
+    cursor: pointer;
+}

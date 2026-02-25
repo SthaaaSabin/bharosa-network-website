@@ -20,6 +20,36 @@ You can start editing the page by modifying `app/page.tsx`. The page auto-update
 
 This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
 
+## Production Setup
+
+### Docker
+
+To run the application in a production-like environment using Docker:
+
+1. Build and start the container:
+   ```bash
+   docker compose up --build
+   ```
+
+2. Access the application at `http://localhost:3000`.
+
+### Environment Variables
+
+Ensure you create a `.env.production.local` file for production-specific environment variables. See `.env.example` for reference.
+
+### CI/CD
+
+This project uses GitHub Actions for continuous integration. The workflow is located in `.github/workflows/ci.yml` and runs on every push and pull request to `main` or `master`. It performs:
+- Linting
+- Type checking
+- Production build
+
+### SEO & Security
+
+- **Security Headers**: Configured in `next.config.ts`.
+- **Sitemap**: Automatically generated at `/sitemap.xml`.
+- **Robots**: Configured at `/robots.txt`.
+
 ## Learn More
 
 To learn more about Next.js, take a look at the following resources:

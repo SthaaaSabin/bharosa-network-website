@@ -1,0 +1,168 @@
+.container {
+    padding: 2rem;
+}
+
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 2rem;
+}
+
+.title {
+    font-size: 1.875rem;
+    font-weight: 700;
+    color: #1a1a1a;
+}
+
+.addBtn {
+    background: #0070f3;
+    color: white;
+    padding: 0.625rem 1.25rem;
+    border-radius: 6px;
+    text-decoration: none;
+    font-weight: 500;
+    transition: background 0.2s;
+}
+
+.addBtn:hover {
+    background: #0051ad;
+}
+
+.list {
+    display: grid;
+    gap: 1rem;
+}
+
+.card {
+    background: white;
+    padding: 1.5rem;
+    border-radius: 8px;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border: 1px solid #eaeaea;
+}
+
+.info h3 {
+    margin: 0 0 0.5rem 0;
+    font-size: 1.125rem;
+}
+
+.info p {
+    margin: 0;
+    color: #666;
+    font-size: 0.875rem;
+}
+
+.actions {
+    display: flex;
+    gap: 0.75rem;
+}
+
+.editBtn {
+    color: #0070f3;
+    text-decoration: none;
+    font-weight: 500;
+}
+
+.deleteBtn {
+    background: none;
+    border: none;
+    color: #ff0000;
+    font-weight: 500;
+    cursor: pointer;
+    padding: 0;
+}
+
+.formLayout {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 3rem;
+    align-items: start;
+}
+
+@media (max-width: 1200px) {
+    .formLayout {
+        grid-template-columns: 1fr;
+    }
+}
+
+.form {
+    background: white;
+    padding: 2rem;
+    border-radius: 8px;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+    border: 1px solid #eaeaea;
+}
+
+.previewSection {
+    position: sticky;
+    top: 2rem;
+}
+
+.previewTitle {
+    font-size: 1.25rem;
+    font-weight: 600;
+    margin-bottom: 1.25rem;
+    color: #333;
+    padding-bottom: 0.5rem;
+    border-bottom: 2px solid #0070f3;
+}
+
+.previewCard {
+    background: #f9f9f9;
+    padding: 1rem;
+    border-radius: 12px;
+    border: 1px dashed #ccc;
+    overflow: hidden;
+}
+
+
+.formGroup {
+    margin-bottom: 1.5rem;
+}
+
+.formGroup label {
+    display: block;
+    margin-bottom: 0.5rem;
+    font-weight: 500;
+    color: #333;
+}
+
+.input,
+.textarea {
+    width: 100%;
+    padding: 0.75rem;
+    border: 1px solid #ddd;
+    border-radius: 6px;
+    font-size: 1rem;
+}
+
+.textarea {
+    resize: vertical;
+}
+
+.saveBtn {
+    background: #0070f3;
+    color: white;
+    padding: 0.75rem 1.5rem;
+    border: none;
+    border-radius: 6px;
+    font-weight: 600;
+    cursor: pointer;
+    width: 100%;
+}
+
+.saveBtn:hover {
+    background: #0051ad;
+}
+
+.cancelLink {
+    display: block;
+    text-align: center;
+    margin-top: 1rem;
+    color: #666;
+    text-decoration: none;
+}

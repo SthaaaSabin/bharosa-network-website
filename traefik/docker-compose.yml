@@ -1,0 +1,23 @@
+services:
+  traefik:
+    image: traefik:latest
+    container_name: traefik
+    restart: unless-stopped
+    command:
+      - "--configFile=/etc/traefik/traefik.yml"
+    ports:
+      - "80:80"
+      - "443:443"
+    networks:
+      - traefik-net
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock:ro
+      - ./acme.json:/acme/acme.json
+      - ./traefik.yml:/etc/traefik/traefik.yml
+      - ./conf.d:/etc/traefik/conf.d:ro
+    labels:
+      - "traefik.enable=true"
+
+networks:
+  traefik-net:
+    external: true

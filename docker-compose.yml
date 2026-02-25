@@ -1,0 +1,25 @@
+services:
+  web:
+    container_name: bharosa-frontend
+    image: bharosa-frontend:latest
+    env_file:
+      - ./frontend/.env
+    networks:
+      - traefik-net
+    restart: unless-stopped
+
+  backend:
+    container_name: bharosa-backend
+    image: bharosa-backend:latest
+    env_file:
+      - ./backend/.env
+    volumes:
+      - ./backend/data:/app/data
+      - ./backend/uploads:/app/uploads
+    networks:
+      - traefik-net
+    restart: unless-stopped
+
+networks:
+  traefik-net:
+    external: true

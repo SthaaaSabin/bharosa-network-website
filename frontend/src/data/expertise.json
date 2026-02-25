@@ -1,0 +1,44 @@
+[
+    {
+        "title": "Mobility Infrastructure",
+        "description": "Enterprise-grade platforms for ride-hailing, fleet management, and logistics optimization.",
+        "color": "#FF6B6B",
+        "image": "/mobility-infrastructure.png",
+        "order": 0
+    },
+    {
+        "title": "Enterprise ERP",
+        "description": "Cloud-native resource planning architectures for complex multi-national operations.",
+        "color": "#4ECDC4",
+        "image": "/enterprise-erp.png",
+        "order": 1
+    },
+    {
+        "title": "Digital Commerce",
+        "description": "High-concurrency marketplace engines supporting millions of daily transactions.",
+        "color": "#45B7D1",
+        "image": "/digital-commerce-new.png",
+        "order": 2
+    },
+    {
+        "title": "Hospitality Ops",
+        "description": "Integrated POS and kitchen management systems for chain restaurant operations.",
+        "color": "#FFA07A",
+        "image": "/hospitality-ops.png",
+        "order": 3
+    },
+    {
+        "title": "PropTech",
+        "description": "IoT-enabled facility management and automated tenant experience platforms.",
+        "color": "#98FB98",
+        "image": "/proptech.png",
+        "order": 4
+    },
+    {
+        "title": "Direct to Consumer",
+        "description": "Headless commerce solutions enabling rapid brand scalability and identity.",
+        "color": "#DDA0DD",
+        "image": "/direct-to-consumer.png",
+        "order": 5
+    }
+]
